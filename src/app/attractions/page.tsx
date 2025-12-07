@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
-import SearchFilter, { FilterState } from '@/components/SearchFilter';
+import SearchFilter, { FilterState } from '@/components/SearchFilter/SearchFilter';
 import { Star, MapPin, Clock, Ticket, Camera, Users, Heart, X } from 'lucide-react';
 import { Modals } from '@/components/modal';
 import { getRequest } from '@/utils/axios';

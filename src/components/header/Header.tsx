@@ -22,8 +22,9 @@ export default function Header() {
     { href: '/', label: 'Home' },
     { href: '/schools', label: 'Schools' },
     { href: '/hospitals', label: 'Hospitals' },
-    { href: '/travel', label: 'Travel' },
     { href: '/attractions', label: 'Tourist Attractions' },
+    { href: '/travel', label: 'Travel' },
+    { href: '/chatbot', label: 'chatbot' },
     { href: '/about', label: 'About' },
     { href: '/feedback', label: 'Feedback' },
   ];

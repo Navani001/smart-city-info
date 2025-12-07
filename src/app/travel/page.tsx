@@ -25,7 +25,7 @@ export default function MapBox() {
 
   const setMarkerLocationRef = useRef<any>({});
 
-  
+  const directionsRef = useRef<any>(null);
 
 
   useEffect(() => {
@@ -61,12 +61,19 @@ export default function MapBox() {
       interactive: false,
     });
 
+    directionsRef.current = directions;
+
     map.current.addControl(directions, "bottom-left");
     geolocateControl.on("geolocate", (e: any) => {
       const lng = e.coords.longitude;
       const lat = e.coords.latitude;
 
       setUserLocation({ lng, lat });
+      
+      // Set the start location as current location
+      if (directionsRef.current) {
+        directionsRef.current.setOrigin([lng, lat]);
+      }
     });
     const geocoder = new MapboxGeocoder({
       accessToken: mapboxgl.accessToken || "",

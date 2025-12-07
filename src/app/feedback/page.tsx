@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Send, CheckCircle, AlertCircle, Star } from 'lucide-react';
-
 export default function FeedbackPage() {
   const [formData, setFormData] = useState({
     name: '',

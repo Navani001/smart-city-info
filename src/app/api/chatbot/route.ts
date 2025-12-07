@@ -1,17 +1,23 @@
-import { google } from '@ai-sdk/google';
-import { streamText, tool } from 'ai';
-import { z } from 'zod';
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
+import { streamText } from 'ai';
 
+const google = createGoogleGenerativeAI({
+  apiKey: process.env.GEMINI_API_KEY
+});
 
 export async function POST(req: Request) {
-  const { messages } = await req.json();
+  try {
+    const { messages } = await req.json();
 
-  const result = streamText({
-    model: google("gemini-1.5-pro-latest"),
-    system:"you are a ai assistant for crimex project. aimed to reduce crime and increase smart policing. you are task is to help users in the field of crime and also if the user sees the crime tell there is a spot a crime button,click it and make the crime visible to police. it is important to tell it",
-    messages
-  });
-  console.log(result)
+    const result = streamText({
+      model: google("gemini-2.5-flash"),
+      system: "We are TNSKILL, a smart city portal providing information about various city services such as schools, hospitals, tourist attractions, and travel options. Answer the user's queries based on the information available on our portal. If you don't know the answer, respond with 'I'm sorry, I don't have that information at the moment.'",
+      messages
+    });
 
-  return result.toDataStreamResponse();
+    return result.toDataStreamResponse();
+  } catch (error) {
+    console.error("Error in chatbot route:", error);
+    return new Response('Internal Server Error', { status: 500 });
+  }
 }
